@@ -1,0 +1,301 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    color: #e5e7eb;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    box-sizing: border-box;
+}
+
+
+/* ---------- Header ---------- */
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- Card Layout ---------- */
+
+form {
+    background: rgba(17, 24, 39, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+form>div:first-child {
+    margin-bottom: 24px;
+}
+
+form>div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+
+/* ---------- Inputs ---------- */
+
+input[type='date'],
+input[type='file'],
+.dropdown-button {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #f3f4f6;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+input[type='date']:focus,
+.dropdown-button:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+input[type='file'] {
+    width: 100%;
+    max-width: 340px;
+}
+
+
+/* ---------- Dropdown ---------- */
+
+.dropdown-container {
+    position: relative;
+    width: 240px;
+}
+
+.dropdown-button {
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-button:hover {
+    background: #273549;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 54px;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 14px;
+    padding: 8px 0;
+    z-index: 50;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.dropdown-menu.open {
+    display: block;
+}
+
+.dropdown-menu label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: #e5e7eb;
+}
+
+.dropdown-menu label:hover {
+    background: rgba(59, 130, 246, 0.12);
+}
+
+
+/* ---------- Selected Chips ---------- */
+
+.selected-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.selected-item {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ---------- Buttons ---------- */
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button[type='button'] {
+    background: #2563eb;
+    color: white;
+}
+
+button[type='button']:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+
+/* Clear button */
+
+.selected-values+button {
+    background: #ef4444;
+}
+
+.selected-values+button:hover {
+    background: #dc2626;
+}
+
+
+/* ---------- Table ---------- */
+
+table {
+    width: 100%;
+    margin-top: 36px;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(17, 24, 39, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+thead {
+    background: rgba(30, 41, 59, 0.95);
+}
+
+th {
+    padding: 18px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+td {
+    padding: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+
+/* ---------- Chart ---------- */
+
+.chart-container {
+    margin-top: 36px;
+    width: 100%;
+    min-height: 420px;
+    background: rgba(17, 24, 39, 0.92);
+    border-radius: 22px;
+    padding: 24px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 16px 60px;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+    form>div:last-child {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .dropdown-container {
+        width: 100%;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    th,
+    td {
+        min-width: 140px;
+    }
+    .chart-container {
+        padding: 12px;
+    }
+}

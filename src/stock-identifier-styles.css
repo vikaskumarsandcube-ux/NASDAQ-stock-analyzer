@@ -1,0 +1,327 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+    color: #e5e7eb;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center
+}
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.pagination button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #f0f0f0;
+}
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+}
+
+.dropdown-button {
+    width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    height: 40px;
+}
+
+.dropdown-button:hover {
+    background-color: #ccc;
+    border-color: #999;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: black;
+    width: 100%;
+    border: 1px solid black;
+    padding: 8px 0;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.dropdown-menu.open {
+    display: block;
+}
+
+.dropdown-menu label {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.dropdown-menu label:hover {
+    background: #f0f0f0;
+    color: #280303;
+}
+
+.selected-values {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected-item {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 4px 8px;
+    background: #f9f9f9;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.dropdown-menu input {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+
+/* ---- frappe-charts styles (shadow-DOM safe) ---- */
+
+
+/*
+ * IMPORTANT: frappe-charts measures the container's offsetWidth at draw time.
+ * If the container has no explicit width (e.g. inside a column flex with
+ * align-items: center), it collapses to 0px once we clear innerHTML, and the
+ * SVG is rendered with width 0 -> looks like "no chart". Give it a real width.
+ */
+
+.chart-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    min-height: 340px;
+    margin-top: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+.chart-container .axis,
+.chart-container .chart-label {
+    fill: #555b51;
+}
+
+.chart-container .axis line {
+    stroke: #dadada;
+}
+
+.chart-container .dataset-units circle {
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.chart-container .dataset-units path,
+.chart-container .path-group path {
+    fill: none;
+    stroke-opacity: 1;
+    stroke-width: 2px;
+}
+
+.chart-container .dataset-path {
+    stroke-width: 2px;
+}
+
+.chart-container line.dashed {
+    stroke-dasharray: 5, 3;
+}
+
+.chart-container .legend-dataset-text {
+    fill: #6c7680;
+    font-weight: 600;
+}
+
+.graph-svg-tip {
+    position: absolute;
+    z-index: 99999;
+    padding: 10px;
+    font-size: 12px;
+    color: #959da5;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.graph-svg-tip ul,
+.graph-svg-tip ol {
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    list-style: none;
+}
+
+.graph-svg-tip ul.data-point-list li {
+    min-width: 90px;
+    flex: 1;
+    font-weight: 600;
+}
+
+.graph-svg-tip strong {
+    color: #dfe2e5;
+    font-weight: 600;
+}
+
+.graph-svg-tip .svg-pointer {
+    position: absolute;
+    height: 5px;
+    margin: 0 0 0 -5px;
+    content: ' ';
+    border: 5px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.8);
+}
+
+.graph-svg-tip.comparison {
+    padding: 0;
+    text-align: left;
+    pointer-events: none;
+}
+
+.graph-svg-tip.comparison .title {
+    display: block;
+    padding: 10px;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.graph-svg-tip.comparison ul {
+    white-space: nowrap;
+}
+
+.graph-svg-tip.comparison li {
+    display: inline-block;
+    padding: 5px 10px;
+}
+
+.checkbox-input {
+    height: 28px;
+    width: 200px;
+    border-radius: 4px
+}
+
+.search-button {
+    height: 38px;
+    width: 150px;
+    border-radius: 4px;
+    color: black;
+}
+
+.clear-button {
+    margin-top: 8px;
+    height: 30px;
+    width: 100px;
+    border-radius: 4px;
+    background-color: red;
+}
+
+.filter-chips {
+    display: flex;
+}
+
+.dateInput {
+    height: 38px;
+    width: 200px;
+    border-radius: 4px;
+    text-align: center;
+    color: black;
+}
+
+#file-upload {
+    margin-bottom: 10px;
+}
+
+#error-message {
+    border: 2px solid red;
+    width: 400px;
+    padding-top: 4px;
+    height: 25px;
+    text-align-last: center;
+    border-radius: 4px
+}
+
+table {
+    width: 50%;
+    margin-top: 36px;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 18px;
+    background: rgba(17, 24, 39, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+thead {
+    background: rgba(30, 41, 59, 0.95);
+}
+
+th {
+    padding: 18px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+td {
+    padding: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
